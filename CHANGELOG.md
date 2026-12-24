@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0
+
+- Nieuws op de homepage neemt nog maar half zoveel ruimte in: het uitgelichte bericht links, de vier volgende rechts, alles in één blok.
+- De banner toont bij de volgende wedstrijd de sporthal, met een link naar de route in Google Maps.
+- "Over zoveel dagen" staat nu achter "Volgende wedstrijd".
+
 ## 1.2.1
 
 - De korf in de tekeningen lijkt nu op een echte korf: een geribbelde gele ring met de paal ernaast.

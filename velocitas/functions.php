@@ -3,6 +3,7 @@
  * Velocitas thema.
  *
  * inc/agenda.php      leest de clubagenda en zoekt de eerstvolgende wedstrijd
+ * inc/venue.php       zoekt de sporthal bij die wedstrijd
  * inc/slides.php      de slides in de grote banner op de homepage
  * inc/customizer.php  instellingen onder Weergave > Customizer > Velocitas
  * inc/helpers.php     kleine hulpfuncties voor de templates
@@ -10,11 +11,12 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'VELO_VERSION', '1.2.1' );
+define( 'VELO_VERSION', '1.3.0' );
 
 require get_template_directory() . '/inc/helpers.php';
 require get_template_directory() . '/inc/customizer.php';
 require get_template_directory() . '/inc/agenda.php';
+require get_template_directory() . '/inc/venue.php';
 require get_template_directory() . '/inc/slides.php';
 require get_template_directory() . '/inc/updater.php';
 
