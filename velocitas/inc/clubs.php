@@ -50,7 +50,9 @@ function velo_clubs() {
 		}
 		$names = array_merge( array( $p->post_title ), explode( ',', (string) get_post_meta( $p->ID, '_velo_alias', true ) ) );
 		foreach ( array_filter( array_map( 'velo_club_key', $names ) ) as $key ) {
-			$map += array( $key => array( 'image' => $img, 'plain' => (bool) get_post_meta( $p->ID, '_velo_plain', true ) ) );
+			$size = wp_get_attachment_metadata( $img );
+			$wide = ! empty( $size['height'] ) && $size['width'] / $size['height'] > 1.8;
+			$map += array( $key => array( 'image' => $img, 'wide' => $wide, 'plain' => (bool) get_post_meta( $p->ID, '_velo_plain', true ) ) );
 		}
 	}
 	return $map;
@@ -112,7 +114,7 @@ add_action( 'add_meta_boxes_velo_club', function () {
 	add_meta_box( 'velo_club', 'Club', function ( $post ) {
 		wp_nonce_field( 'velo_club', 'velo_club_nonce' );
 		echo '<p><label for="velo_alias"><strong>Andere namen</strong></label><br><input type="text" class="widefat" id="velo_alias" name="velo_alias" value="' . esc_attr( get_post_meta( $post->ID, '_velo_alias', true ) ) . '"></p><p class="description">Alleen nodig als de club in de agenda soms anders heet. Meer namen? Zet er een komma tussen.</p>';
-		echo '<p><label><input type="checkbox" name="velo_plain" value="1"' . checked( get_post_meta( $post->ID, '_velo_plain', true ), 1, false ) . '> Geen wit randje om het logo</label></p><p class="description">Voor logo’s met witte letters, die al goed leesbaar zijn op een donkere achtergrond.</p>';
+		echo '<p><label><input type="checkbox" name="velo_plain" value="1"' . checked( get_post_meta( $post->ID, '_velo_plain', true ), 1, false ) . '> Logo heeft witte letters</label></p><p class="description">De banner maakt elk logo wit. Bij een logo met witte of heel lichte letters is dit vinkje nodig, anders vallen die letters weg. Gebruik dan een bestand met een doorzichtige achtergrond.</p>';
 	}, 'velo_club', 'normal', 'high' );
 } );
 
@@ -140,7 +142,7 @@ add_action( 'pre_get_posts', function ( $q ) {
 	}
 } );
 
-/** De tegenstanders van Velocitas 1 in de zaal 2026-2027: naam, andere namen, bestand, geen randje. */
+/** De tegenstanders van Velocitas 1 in de zaal 2026-2027: naam, andere namen, bestand, witte letters. */
 function velo_logo_sources() {
 	$base = 'https://korfbalinc.nl/clublogos/';
 	return array(

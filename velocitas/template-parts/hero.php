@@ -7,6 +7,7 @@ $many = count( $slides ) > 1;
 ?>
 <section class="hero" data-seconds="<?php echo absint( velo_opt( 'slide_seconds' ) ); ?>" aria-roledescription="carrousel" aria-label="Uitgelicht bij Velocitas" style="--s:<?php echo absint( velo_opt( 'slide_seconds' ) ); ?>s;--hoogte:<?php echo absint( velo_opt( 'hero_height' ) ); ?>">
 	<h1 class="sr"><?php bloginfo( 'name' ); ?>, korfbal in Leiderdorp</h1>
+	<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="logo-wit" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -.3 -.59 -.11 1 0"/><feComponentTransfer><feFuncA type="linear" slope="2.1" intercept="-.06"/></feComponentTransfer></filter></svg>
 	<div class="slides">
 	<?php foreach ( $slides as $i => $s ) : $m = $s['match']; ?>
 		<article class="slide<?php echo $i ? '' : ' on'; ?><?php echo $s['image'] ? ' photo' : ''; ?><?php echo $m ? ' is-match' : ''; ?>" id="slide-<?php echo (int) $i; ?>" aria-roledescription="slide" aria-label="<?php echo esc_attr( ( $i + 1 ) . ' van ' . count( $slides ) ); ?>"<?php echo $i ? ' inert' : ''; ?>>
@@ -25,13 +26,13 @@ $many = count( $slides ) > 1;
 				$own  = $m['at_home'] ? 'home' : 'away';
 				$wide = 0;
 				foreach ( array( 'home', 'away' ) as $side ) {
-					$wide = max( $wide, mb_strlen( $m[ $side ] ) * .54 + ( $logo && $side !== $own ? 1.6 : 0 ) );
+					$wide = max( $wide, mb_strlen( $m[ $side ] ) * .54 + ( $logo && $side !== $own ? ( $logo['wide'] ? 2.6 : 1.6 ) : 0 ) );
 				}
 				?>
 				<p class="lead"><?php echo esc_html( $s['title'] ); ?> <b class="count" data-day="<?php echo esc_attr( wp_date( 'Y-m-d', $m['start'] ) ); ?>"><?php echo esc_html( velo_days_until( $m['start'] ) ); ?></b></p>
 				<h2 class="teams" style="--w:<?php echo esc_attr( number_format( $wide, 2, '.', '' ) ); ?>">
 				<?php foreach ( array( 'home', 'away' ) as $side ) : ?>
-					<span class="side"><?php echo esc_html( $m[ $side ] ); ?><?php if ( $logo && $side !== $own ) : ?><i class="crest<?php echo $logo['plain'] ? ' plain' : ''; ?>"><?php echo wp_get_attachment_image( $logo['image'], 'medium', false, array( 'alt' => '', 'loading' => 'eager', 'sizes' => '180px' ) ); ?></i><?php endif; ?></span>
+					<span class="side"><?php echo esc_html( $m[ $side ] ); ?><?php if ( $logo && $side !== $own ) : ?><i class="crest<?php echo ( $logo['plain'] ? ' plain' : '' ) . ( $logo['wide'] ? ' wide' : '' ); ?>"><?php echo wp_get_attachment_image( $logo['image'], 'medium', false, array( 'alt' => '', 'loading' => 'eager', 'sizes' => '180px' ) ); ?></i><?php endif; ?></span>
 					<?php if ( 'home' === $side ) : ?><small>tegen</small><?php endif; ?>
 				<?php endforeach; ?>
 				</h2>
