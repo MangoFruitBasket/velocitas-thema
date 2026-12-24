@@ -48,6 +48,11 @@ function velo_post_image( $post, $size = 'large', $attr = array() ) {
 	return '<img src="' . esc_url( velo_scene( $scenes[ $post->ID % 4 ] ) ) . '" alt="" width="1600" height="1000" loading="' . esc_attr( $attr['loading'] ?? 'lazy' ) . '">';
 }
 
+/** Uitgelichte afbeelding van een pagina als achtergrond van de titelbalk. */
+function velo_band_image() {
+	the_post_thumbnail( 'velo-hero', array( 'class' => 'band-pic', 'alt' => '', 'loading' => 'eager', 'fetchpriority' => 'high', 'sizes' => '100vw' ) );
+}
+
 /**
  * Het uitgelichte bericht: het nieuwste bericht met de tag "uitgelicht" (of vastgezet
  * met "Bovenaan het blog vastzetten"), zolang dat niet te oud is. Anders het laatste bericht.

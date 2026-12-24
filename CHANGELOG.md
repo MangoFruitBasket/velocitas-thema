@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.0
+
+- Een uitgelichte afbeelding op een pagina vult nu de balk achter de titel, met het verloop eroverheen.
+- De groene strook onderaan is in te stellen in de Customizer: teksten, knop aan of uit, tekst op de knop en het adres.
+
 ## 1.3.0
 
 - Nieuws op de homepage neemt nog maar half zoveel ruimte in: het uitgelichte bericht links, de vier volgende rechts, alles in één blok.

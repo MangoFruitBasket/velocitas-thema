@@ -20,7 +20,7 @@ $velo_query = new WP_Query( array(
 $velo_total = max( 1, (int) ceil( ( $velo_query->found_posts - 1 ) / $velo_per ) );
 $velo_list  = $velo_query->posts;
 ?>
-<div class="title-band"><div class="wrap news-band">
+<div class="title-band<?php echo has_post_thumbnail() ? ' has-bg' : ''; ?>"><?php velo_band_image(); ?><div class="wrap news-band">
 	<div><?php velo_breadcrumbs(); ?><h1><?php the_title(); ?></h1></div>
 	<form role="search" class="search" action="<?php echo esc_url( home_url( '/' ) ); ?>">
 		<input type="hidden" name="post_type" value="post">
