@@ -7,7 +7,7 @@ while ( have_posts() ) :
 	$kids   = get_pages( array( 'parent' => get_the_ID(), 'sort_column' => 'menu_order,post_title' ) );
 	$kids   = $kids ?: ( $parent ? get_pages( array( 'parent' => $parent, 'sort_column' => 'menu_order,post_title' ) ) : array() );
 	?>
-<div class="title-band"><div class="wrap">
+<div class="title-band<?php echo has_post_thumbnail() ? ' has-bg' : ''; ?>"><?php velo_band_image(); ?><div class="wrap">
 	<?php velo_breadcrumbs(); ?>
 	<h1><?php the_title(); ?></h1>
 </div></div>
