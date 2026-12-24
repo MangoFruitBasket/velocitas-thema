@@ -10,25 +10,29 @@ get_header();
 get_template_part( 'template-parts/hero' );
 
 $top  = velo_featured_post();
-$news = get_posts( array( 'numberposts' => 7, 'exclude' => $top ? array( $top->ID ) : array(), 'suppress_filters' => false ) );
+$news = get_posts( array( 'numberposts' => 4, 'exclude' => $top ? array( $top->ID ) : array(), 'suppress_filters' => false ) );
 ?>
 <?php if ( $top ) : ?>
 <section class="news">
 	<div class="wrap">
-		<?php get_template_part( 'template-parts/top-story', null, array( 'post' => $top ) ); ?>
-		<?php if ( $news ) : ?>
-		<div class="head"><h2>Meer nieuws</h2><a href="<?php echo esc_url( home_url( '/nieuwsberichten/' ) ); ?>">Alle nieuwsberichten</a></div>
-		<div class="cards">
-			<?php foreach ( array_slice( $news, 0, 3 ) as $post ) { setup_postdata( $post ); get_template_part( 'template-parts/card' ); } ?>
+		<div class="news-grid">
+			<?php get_template_part( 'template-parts/top-story', null, array( 'post' => $top ) ); ?>
+			<?php if ( $news ) : ?>
+			<aside class="more-news">
+				<h2>Meer nieuws</h2>
+				<ul>
+				<?php foreach ( $news as $p ) : ?>
+					<li>
+						<div class="pic"><?php echo velo_post_image( $p, 'medium', array( 'sizes' => '140px', 'loading' => 'lazy', 'alt' => '' ) ); // phpcs:ignore ?></div>
+						<div><time datetime="<?php echo esc_attr( get_the_date( 'c', $p ) ); ?>"><?php echo esc_html( velo_post_date( $p ) ); ?></time>
+						<h3><a href="<?php echo esc_url( get_permalink( $p ) ); ?>"><?php echo esc_html( get_the_title( $p ) ); ?></a></h3></div>
+					</li>
+				<?php endforeach; ?>
+				</ul>
+				<a class="all" href="<?php echo esc_url( home_url( '/nieuwsberichten/' ) ); ?>">Alle nieuwsberichten</a>
+			</aside>
+			<?php endif; ?>
 		</div>
-		<?php if ( count( $news ) > 3 ) : ?>
-		<ul class="lines">
-			<?php foreach ( array_slice( $news, 3 ) as $p ) : ?>
-			<li><a href="<?php echo esc_url( get_permalink( $p ) ); ?>"><time datetime="<?php echo esc_attr( get_the_date( 'c', $p ) ); ?>"><?php echo esc_html( velo_post_date( $p ) ); ?></time><strong><?php echo esc_html( get_the_title( $p ) ); ?></strong></a></li>
-			<?php endforeach; ?>
-		</ul>
-		<?php endif; ?>
-		<?php wp_reset_postdata(); endif; ?>
 	</div>
 </section>
 <?php endif; ?>
