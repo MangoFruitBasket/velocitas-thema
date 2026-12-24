@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.0
+
+- De accentkleur (het geel van de knoppen en accenten) is in te stellen in de Customizer, onder Velocitas > Kleuren.
+- De tekst op de knoppen wordt vanzelf wit als je een donkere kleur kiest.
+
 ## 1.4.0
 
 - Een uitgelichte afbeelding op een pagina vult nu de balk achter de titel, met het verloop eroverheen.

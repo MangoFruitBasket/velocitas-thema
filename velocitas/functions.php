@@ -11,7 +11,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'VELO_VERSION', '1.4.0' );
+define( 'VELO_VERSION', '1.5.0' );
 
 require get_template_directory() . '/inc/helpers.php';
 require get_template_directory() . '/inc/customizer.php';
@@ -34,7 +34,7 @@ add_action( 'after_setup_theme', function () {
 		array( 'name' => 'Velocitas blauw', 'slug' => 'blauw', 'color' => '#006492' ),
 		array( 'name' => 'Velocitas groen', 'slug' => 'groen', 'color' => '#089469' ),
 		array( 'name' => 'Diepblauw', 'slug' => 'diep', 'color' => '#0c2f3d' ),
-		array( 'name' => 'Korfgeel', 'slug' => 'geel', 'color' => '#f7c442' ),
+		array( 'name' => 'Accentkleur', 'slug' => 'geel', 'color' => velo_accent() ),
 		array( 'name' => 'Lichtgroen', 'slug' => 'licht', 'color' => '#e9f6f1' ),
 		array( 'name' => 'Wit', 'slug' => 'wit', 'color' => '#ffffff' ),
 	) );
@@ -51,6 +51,9 @@ add_action( 'wp_enqueue_scripts', function () {
 		return VELO_VERSION . '.' . filemtime( get_template_directory() . $file );
 	};
 	wp_enqueue_style( 'velocitas', get_stylesheet_uri(), array(), $v( '/style.css' ) );
+	if ( velo_accent() !== velo_defaults()['accent'] ) {
+		wp_add_inline_style( 'velocitas', velo_accent_css( velo_accent() ) );
+	}
 	wp_enqueue_script( 'velocitas', get_template_directory_uri() . '/assets/theme.js', array(), $v( '/assets/theme.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
 	wp_add_inline_script( 'velocitas', 'window.veloTeam=' . wp_json_encode( velo_opt( 'team' ) ) . ';', 'before' );
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {

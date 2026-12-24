@@ -3,6 +3,7 @@ defined( 'ABSPATH' ) || exit;
 
 function velo_defaults() {
 	return array(
+		'accent'        => '#f7c442',
 		'slide_seconds' => 10,
 		'hero_height'   => 100,
 		'team'          => 'Velocitas 1',
@@ -32,6 +33,25 @@ function velo_opt( $key ) {
 	return get_theme_mod( 'velo_' . $key, velo_defaults()[ $key ] ?? '' );
 }
 
+/** De accentkleur als #rrggbb; leeg of ongeldig = het clubgeel. */
+function velo_accent() {
+	$hex = strtolower( (string) sanitize_hex_color( velo_opt( 'accent' ) ) );
+	if ( 4 === strlen( $hex ) ) {
+		$hex = '#' . $hex[1] . $hex[1] . $hex[2] . $hex[2] . $hex[3] . $hex[3];
+	}
+	return $hex ? $hex : velo_defaults()['accent'];
+}
+
+/** Tekst op de accentkleur is donkerblauw, of wit als dat beter leesbaar is. Zelfde rekensom als in het voorbeeld onderaan. */
+function velo_accent_css( $hex ) {
+	$l = 0;
+	foreach ( array( 0.2126, 0.7152, 0.0722 ) as $i => $w ) {
+		$v  = hexdec( substr( $hex, 1 + 2 * $i, 2 ) ) / 255;
+		$l += $w * ( $v <= 0.04045 ? $v / 12.92 : pow( ( $v + 0.055 ) / 1.055, 2.4 ) );
+	}
+	return ':root{--geel:' . $hex . ';--geel-h:color-mix(in srgb,' . $hex . ' 82%,#fff);--op-geel:' . ( $l < 0.2 ? '#fff' : '#0c2f3d' ) . '}';
+}
+
 add_action( 'customize_register', function ( $c ) {
 	/** Schuif met het percentage ernaast. */
 	class Velo_Range_Control extends WP_Customize_Control {
@@ -46,6 +66,9 @@ add_action( 'customize_register', function ( $c ) {
 	}
 	$c->add_panel( 'velo', array( 'title' => 'Velocitas', 'priority' => 20 ) );
 	$sections = array(
+		'kleuren' => array( 'Kleuren', array(
+			'accent' => array( 'Accentkleur', 'color', 'Voor de knoppen en accenten, standaard het geel van de club. Een lichte kleur werkt het best, want in de banner staat ook tekst in deze kleur. De getekende korfbalplaatjes houden hun eigen geel.' ),
+		) ),
 		'banner'  => array( 'Banner en wedstrijd', array(
 			'slide_seconds' => array( 'Seconden per slide', 'number', 'De slides zelf beheer je onder Slides in het beheermenu. 0 = niet automatisch doorschuiven.' ),
 			'hero_height'   => array( 'Hoogte van de banner', 'range', '100% = het hele scherm. Je ziet het verschil meteen in het voorbeeld. De tekst krijgt altijd genoeg ruimte.' ),
@@ -79,14 +102,16 @@ add_action( 'customize_register', function ( $c ) {
 			'youtube'    => array( 'YouTube', 'url', '' ),
 		) ),
 	);
-	$clean = array( 'checkbox' => fn( $v ) => $v ? 1 : 0, 'link' => 'velo_clean_link', 'number' => 'absint', 'range' => fn( $v ) => min( 100, max( 60, absint( $v ) ) ), 'url' => 'esc_url_raw', 'image' => 'esc_url_raw', 'textarea' => 'sanitize_textarea_field', 'text' => 'sanitize_text_field' );
+	$clean = array( 'color' => 'sanitize_hex_color', 'checkbox' => fn( $v ) => $v ? 1 : 0, 'link' => 'velo_clean_link', 'number' => 'absint', 'range' => fn( $v ) => min( 100, max( 60, absint( $v ) ) ), 'url' => 'esc_url_raw', 'image' => 'esc_url_raw', 'textarea' => 'sanitize_textarea_field', 'text' => 'sanitize_text_field' );
 	foreach ( $sections as $id => $s ) {
 		$c->add_section( 'velo_' . $id, array( 'title' => $s[0], 'panel' => 'velo' ) );
 		foreach ( $s[1] as $key => $f ) {
-			$c->add_setting( 'velo_' . $key, array( 'default' => velo_defaults()[ $key ], 'sanitize_callback' => $clean[ $f[1] ], 'transport' => 'range' === $f[1] ? 'postMessage' : 'refresh' ) );
+			$c->add_setting( 'velo_' . $key, array( 'default' => velo_defaults()[ $key ], 'sanitize_callback' => $clean[ $f[1] ], 'transport' => in_array( $f[1], array( 'range', 'color' ), true ) ? 'postMessage' : 'refresh' ) );
 			$args = array( 'label' => $f[0], 'description' => $f[2], 'section' => 'velo_' . $id );
 			if ( 'image' === $f[1] ) {
 				$c->add_control( new WP_Customize_Image_Control( $c, 'velo_' . $key, $args ) );
+			} elseif ( 'color' === $f[1] ) {
+				$c->add_control( new WP_Customize_Color_Control( $c, 'velo_' . $key, $args ) );
 			} elseif ( 'range' === $f[1] ) {
 				$c->add_control( new Velo_Range_Control( $c, 'velo_' . $key, $args ) );
 			} else {
@@ -114,8 +139,9 @@ add_action( 'customize_controls_print_footer_scripts', function () {
 	}
 } );
 
-/** Laat de bannerhoogte direct meebewegen in het voorbeeld. */
+/** Laat de bannerhoogte en de accentkleur direct meebewegen in het voorbeeld. */
 add_action( 'customize_preview_init', function () {
 	wp_enqueue_script( 'customize-preview' );
 	wp_add_inline_script( 'customize-preview', "wp.customize('velo_hero_height',function(s){s.bind(function(v){var h=document.querySelector('.hero');if(h){h.style.setProperty('--hoogte',v);}});});" );
+	wp_add_inline_script( 'customize-preview', "wp.customize('velo_accent',function(s){s.bind(function(v){v=/^#[0-9a-f]{6}$/i.test(v)?v:'" . velo_defaults()['accent'] . "';var l=0,r=document.documentElement.style;[.2126,.7152,.0722].forEach(function(w,i){var c=parseInt(v.substr(1+2*i,2),16)/255;l+=w*(c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4));});r.setProperty('--geel',v);r.setProperty('--geel-h','color-mix(in srgb,'+v+' 82%,#fff)');r.setProperty('--op-geel',l<.2?'#fff':'#0c2f3d');});});" );
 } );

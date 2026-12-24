@@ -2,7 +2,7 @@
 Theme Name: Velocitas
 Author: Siebe Schuemie
 Description: Thema voor SV Velocitas, korfbal in Leiderdorp. Banner met slides, de volgende wedstrijd uit de agenda en uitgelicht nieuws.
-Version: 1.4.0
+Version: 1.5.0
 Update URI: https://github.com/MangoFruitBasket/velocitas-thema
 Requires at least: 6.3
 Tested up to: 6.8
@@ -13,7 +13,7 @@ Text Domain: velocitas
 @font-face{font-family:Saira;src:url(assets/fonts/saira-latin-wdth-italic.woff2) format("woff2");font-weight:100 900;font-stretch:50% 125%;font-style:italic;font-display:swap}
 @font-face{font-family:Figtree;src:url(assets/fonts/figtree-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
 
-:root{--groen:#089469;--groen-d:#06704f;--blauw:#006492;--diep:#0c2f3d;--geel:#f7c442;--licht:#e9f6f1;--ink:#1f2d28;--grijs:#55665f;--lijn:#d5e4de;--kop:Saira,"Arial Narrow",Arial,sans-serif;--h:78px;--schuin:polygon(0 0,100% 0,calc(100% - 64px) 100%,0 100%)}
+:root{--groen:#089469;--groen-d:#06704f;--blauw:#006492;--diep:#0c2f3d;--geel:#f7c442;--geel-h:#ffd666;--op-geel:#0c2f3d;--licht:#e9f6f1;--ink:#1f2d28;--grijs:#55665f;--lijn:#d5e4de;--kop:Saira,"Arial Narrow",Arial,sans-serif;--h:78px;--schuin:polygon(0 0,100% 0,calc(100% - 64px) 100%,0 100%)}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-padding-top:100px;-webkit-text-size-adjust:100%}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Figtree,Arial,sans-serif;overflow-x:clip}
@@ -25,11 +25,12 @@ h1,h2,h3,h4{font-family:var(--kop);font-style:italic;font-weight:700;font-stretc
 .wrap{width:100%;max-width:1320px;margin-inline:auto;padding-inline:clamp(18px,4vw,48px)}
 .narrow{max-width:856px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.skip{position:absolute;left:12px;top:-80px;z-index:99;background:var(--geel);color:var(--diep);padding:12px 18px;font-weight:700}
+.skip{position:absolute;left:12px;top:-80px;z-index:99;background:var(--geel);color:var(--op-geel);padding:12px 18px;font-weight:700}
 .skip:focus{top:12px}
-.btn,.wp-block-button__link,.entry button,.entry input[type=submit],.comments input[type=submit]{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 26px;border:0;border-radius:6px;background:var(--geel);color:var(--diep);font:700 17px/1.2 Figtree,Arial,sans-serif;text-decoration:none;cursor:pointer;transition:background .15s}
-.btn:hover,.wp-block-button__link:hover{background:#ffd666}
-.btn-white{background:#fff}.btn-white:hover{background:var(--licht)}
+.btn,.wp-block-button__link,.entry button,.entry input[type=submit],.comments input[type=submit]{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 26px;border:0;border-radius:6px;background:var(--geel);color:var(--op-geel);font:700 17px/1.2 Figtree,Arial,sans-serif;text-decoration:none;cursor:pointer;transition:background .15s}
+.btn:hover,.wp-block-button__link:hover{background:var(--geel-h)}
+.wp-block-button__link.has-background{color:var(--diep)}
+.btn-white{background:#fff;color:var(--diep)}.btn-white:hover{background:var(--licht)}
 .btn-line{background:rgb(4 31 46/.35);color:#fff;box-shadow:inset 0 0 0 2px rgb(255 255 255/.75)}.btn-line:hover{background:rgb(4 31 46/.65)}
 .btn-big{min-height:62px;padding-inline:38px;font-size:20px}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin:0}
