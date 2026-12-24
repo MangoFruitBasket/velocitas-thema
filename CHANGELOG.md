@@ -1,0 +1,21 @@
+# Changelog
+
+## 1.2.0
+
+- Nieuwsoverzicht op /nieuwsberichten/: het nieuwste bericht groot, daaronder alle berichten, met zoeken en bladeren.
+
+## 1.1.0
+
+- Kalender in de clubkleuren, met 24-uurstijden en wedstrijden van Velocitas 1 uitgelicht.
+- Schuif voor de hoogte van de banner in de Customizer.
+- Grote foto op de artikelpagina, over de overgang van groen naar wit.
+- Mobiel: de balkjes onder in de banner staan weer op één lijn.
+- Het echte clublogo in plaats van het vierkante icoon.
+
+## 1.0.1
+
+- Nieuwe versies komen binnen via het updatescherm van WordPress.
+
+## 1.0.0
+
+- Eerste versie: homepage met slides, volgende wedstrijd uit de agenda, uitgelicht nieuws en lid worden.

@@ -1,0 +1,51 @@
+<?php
+$slides = velo_get_slides();
+if ( ! $slides ) {
+	return;
+}
+$many = count( $slides ) > 1;
+?>
+<section class="hero" data-seconds="<?php echo absint( velo_opt( 'slide_seconds' ) ); ?>" aria-roledescription="carrousel" aria-label="Uitgelicht bij Velocitas" style="--s:<?php echo absint( velo_opt( 'slide_seconds' ) ); ?>s;--hoogte:<?php echo absint( velo_opt( 'hero_height' ) ); ?>">
+	<h1 class="sr"><?php bloginfo( 'name' ); ?>, korfbal in Leiderdorp</h1>
+	<div class="slides">
+	<?php foreach ( $slides as $i => $s ) : $m = $s['match']; ?>
+		<article class="slide<?php echo $i ? '' : ' on'; ?><?php echo $s['image'] ? ' photo' : ''; ?><?php echo $m ? ' is-match' : ''; ?>" id="slide-<?php echo (int) $i; ?>" aria-roledescription="slide" aria-label="<?php echo esc_attr( ( $i + 1 ) . ' van ' . count( $slides ) ); ?>"<?php echo $i ? ' inert' : ''; ?>>
+			<?php
+			if ( $s['image'] ) {
+				echo wp_get_attachment_image( $s['image'], 'velo-hero', false, array( 'class' => 'bg', 'alt' => '', 'sizes' => '100vw', 'loading' => $i ? 'lazy' : 'eager', 'fetchpriority' => $i ? 'low' : 'high' ) );
+			} else {
+				echo '<img class="bg" src="' . esc_url( velo_scene( $s['scene'] ) ) . '" alt="" width="1600" height="1000" loading="' . ( $i ? 'lazy' : 'eager' ) . '">';
+			}
+			?>
+			<div class="wrap slide-in">
+			<?php if ( $m ) : ?>
+				<p class="lead"><?php echo esc_html( $s['title'] ); ?></p>
+				<h2 class="teams"><span><?php echo esc_html( $m['home'] ); ?></span><small>tegen</small><span><?php echo esc_html( $m['away'] ); ?></span></h2>
+				<dl class="facts">
+					<div><dt>Datum</dt><dd><time datetime="<?php echo esc_attr( wp_date( 'c', $m['start'] ) ); ?>"><?php echo esc_html( velo_date( $m['start'], true ) ); ?></time></dd></div>
+					<?php if ( ! $m['allday'] ) : ?><div><dt>Aanvang</dt><dd><?php echo esc_html( wp_date( 'H:i', $m['start'] ) ); ?> uur</dd></div><?php endif; ?>
+					<div><dt><?php echo $m['at_home'] ? 'Thuiswedstrijd' : 'Uitwedstrijd'; ?></dt><dd class="count" data-day="<?php echo esc_attr( wp_date( 'Y-m-d', $m['start'] ) ); ?>"><?php echo esc_html( velo_days_until( $m['start'] ) ); ?></dd></div>
+					<?php if ( $m['location'] ) : ?><div><dt>Locatie</dt><dd><?php echo esc_html( $m['location'] ); ?></dd></div><?php endif; ?>
+				</dl>
+			<?php else : ?>
+				<h2><?php echo esc_html( $s['title'] ); ?></h2>
+				<?php if ( $s['text'] ) : ?><p class="lead"><?php echo esc_html( $s['text'] ); ?></p><?php endif; ?>
+			<?php endif; ?>
+				<p class="btns">
+				<?php if ( $s['b1t'] && $s['b1u'] ) : ?><a class="btn<?php echo $m ? ' btn-white' : ''; ?>" href="<?php echo esc_url( velo_url( $s['b1u'] ) ); ?>"><?php echo esc_html( $s['b1t'] ); ?></a><?php endif; ?>
+				<?php if ( $s['b2t'] && $s['b2u'] ) : ?><a class="btn btn-line" href="<?php echo esc_url( velo_url( $s['b2u'] ) ); ?>"><?php echo esc_html( $s['b2t'] ); ?></a><?php endif; ?>
+				<?php if ( $m ) : ?><a class="btn btn-line" href="<?php echo esc_url( home_url( '/?velo_ics=1' ) ); ?>" rel="nofollow">Zet in je agenda</a><?php endif; ?>
+				</p>
+			</div>
+		</article>
+	<?php endforeach; ?>
+	</div>
+	<?php if ( $many ) : ?>
+	<div class="wrap tabs">
+		<?php foreach ( $slides as $i => $s ) : ?>
+		<button type="button" class="tab<?php echo $i ? '' : ' on'; ?>" aria-controls="slide-<?php echo (int) $i; ?>"<?php echo $i ? '' : ' aria-current="true"'; ?>><i></i><span><?php echo esc_html( $s['label'] ); ?></span></button>
+		<?php endforeach; ?>
+		<button type="button" class="pause" aria-label="Automatisch doorschuiven stoppen"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path class="p1" d="M7 5h4v14H7zM14 5h4v14h-4z"/><path class="p2" d="M8 4.500v15l12-7.500z"/></svg></button>
+	</div>
+	<?php endif; ?>
+</section>
