@@ -9,6 +9,11 @@ function velo_defaults() {
 		'agenda_url'    => '',
 		'featured_tag'  => 'uitgelicht',
 		'featured_days' => 21,
+		'strip_bold'    => 'Zelf een keer korfballen?',
+		'strip_text'    => 'Je traint een paar keer gratis mee.',
+		'strip_button'  => 1,
+		'strip_label'   => 'Lid worden',
+		'strip_link'    => '/lid-worden/',
 		'logo_url'      => 'https://www.sv-velocitas.nl/wp-content/uploads/2018/02/VELOCITAS_LOGO_KLEUR_PNG-e1522106678929.png',
 		'sponsor_image' => 'https://www.sv-velocitas.nl/wp-content/uploads/2021/10/download-1.png',
 		'sponsor_name'  => '',
@@ -51,6 +56,13 @@ add_action( 'customize_register', function ( $c ) {
 			'featured_tag'  => array( 'Tag voor uitgelicht nieuws', 'text', 'Het nieuwste bericht met deze tag staat groot op de homepage. Is er geen, dan het laatste bericht.' ),
 			'featured_days' => array( 'Maximaal aantal dagen uitgelicht', 'number', '0 = geen limiet.' ),
 		) ),
+		'strook'  => array( 'Groene strook onderaan', array(
+			'strip_bold'   => array( 'Vetgedrukte tekst', 'text', 'De strook staat onderaan alle pagina’s en berichten, behalve op de homepage en op de pagina waar de knop naartoe gaat. Is alles leeg en de knop uit, dan verdwijnt de strook.' ),
+			'strip_text'   => array( 'Tekst erachter', 'text', '' ),
+			'strip_button' => array( 'Knop tonen', 'checkbox', '' ),
+			'strip_label'  => array( 'Tekst op de knop', 'text', '' ),
+			'strip_link'   => array( 'Adres van de knop', 'link', 'Een pagina van deze site, zoals /lid-worden/, of een volledig adres dat begint met https://.' ),
+		) ),
 		'sponsor' => array( 'Logo en hoofdsponsor', array(
 			'logo_url'      => array( 'Adres van het clublogo', 'url', 'Maak dit leeg om het logo van Site-identiteit te gebruiken.' ),
 			'sponsor_image' => array( 'Logo hoofdsponsor', 'image', '' ),
@@ -67,7 +79,7 @@ add_action( 'customize_register', function ( $c ) {
 			'youtube'    => array( 'YouTube', 'url', '' ),
 		) ),
 	);
-	$clean = array( 'number' => 'absint', 'range' => fn( $v ) => min( 100, max( 60, absint( $v ) ) ), 'url' => 'esc_url_raw', 'image' => 'esc_url_raw', 'textarea' => 'sanitize_textarea_field', 'text' => 'sanitize_text_field' );
+	$clean = array( 'checkbox' => fn( $v ) => $v ? 1 : 0, 'link' => 'velo_clean_link', 'number' => 'absint', 'range' => fn( $v ) => min( 100, max( 60, absint( $v ) ) ), 'url' => 'esc_url_raw', 'image' => 'esc_url_raw', 'textarea' => 'sanitize_textarea_field', 'text' => 'sanitize_text_field' );
 	foreach ( $sections as $id => $s ) {
 		$c->add_section( 'velo_' . $id, array( 'title' => $s[0], 'panel' => 'velo' ) );
 		foreach ( $s[1] as $key => $f ) {
@@ -78,9 +90,27 @@ add_action( 'customize_register', function ( $c ) {
 			} elseif ( 'range' === $f[1] ) {
 				$c->add_control( new Velo_Range_Control( $c, 'velo_' . $key, $args ) );
 			} else {
-				$c->add_control( 'velo_' . $key, $args + array( 'type' => $f[1] ) );
+				$c->add_control( 'velo_' . $key, $args + array( 'type' => 'link' === $f[1] ? 'text' : $f[1] ) );
 			}
 		}
+	}
+} );
+
+/** "lid-worden" wordt "/lid-worden", "www.site.nl" wordt "https://www.site.nl". */
+function velo_clean_link( $v ) {
+	$v = trim( $v );
+	if ( '' !== $v && ! preg_match( '~^(?:[/#?]|[a-z][a-z0-9+.-]*:)~i', $v ) ) {
+		$v = ( preg_match( '~^[^/]+\.[a-z]{2,}(?:/|$)~i', $v ) ? 'https://' : '/' ) . $v;
+	}
+	return esc_url_raw( $v );
+}
+
+/** De strook staat niet op de homepage: toon in het voorbeeld een pagina waar hij wel staat. */
+add_action( 'customize_controls_print_footer_scripts', function () {
+	$page = get_page_by_path( 'nieuwsberichten' );
+	$post = $page ? array( $page ) : get_posts( array( 'numberposts' => 1 ) );
+	if ( $post ) {
+		echo '<script>wp.customize.section("velo_strook",function(s){s.expanded.bind(function(open){if(open){wp.customize.previewer.previewUrl.set(' . wp_json_encode( get_permalink( $post[0] ) ) . ');}});});</script>';
 	}
 } );
 

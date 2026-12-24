@@ -1,5 +1,5 @@
 </main>
-<?php if ( ! velo_is_landing() && ! is_page( 'lid-worden' ) ) { get_template_part( 'template-parts/join', 'strip' ); } ?>
+<?php if ( ! velo_is_landing() ) { get_template_part( 'template-parts/join', 'strip' ); } ?>
 <footer class="foot">
 	<div class="wrap foot-in">
 		<div class="foot-club">
