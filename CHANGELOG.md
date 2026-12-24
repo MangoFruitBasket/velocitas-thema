@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0
+
+- Logo van de tegenstander in de banner, uit de nieuwe lijst Clublogo's.
+- De sporthal staat bij de wedstrijd, met een link naar de route.
+
 ## 1.2.1
 
 - De korf in de tekeningen lijkt nu op een echte korf: een geribbelde gele ring met de paal ernaast.

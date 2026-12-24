@@ -159,8 +159,10 @@ add_action( 'template_redirect', function () {
 	header( 'Content-Type: text/calendar; charset=utf-8' );
 	header( 'Content-Disposition: attachment; filename="wedstrijd-velocitas.ics"' );
 	$lines = array( 'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//SV Velocitas//Website//NL', 'BEGIN:VEVENT', 'UID:' . md5( $m['title'] . $m['start'] ) . '@' . wp_parse_url( home_url(), PHP_URL_HOST ), 'DTSTAMP:' . gmdate( 'Ymd\THis\Z' ), 'DTSTART:' . gmdate( 'Ymd\THis\Z', $m['start'] ), 'DTEND:' . gmdate( 'Ymd\THis\Z', $m['start'] + 90 * MINUTE_IN_SECONDS ), 'SUMMARY:' . $esc( $m['home'] . ' - ' . $m['away'] ) );
-	if ( $m['location'] ) {
-		$lines[] = 'LOCATION:' . $esc( $m['location'] );
+	$hal = velo_match_venue( $m );
+	$loc = $hal ? $hal['name'] : $m['location'];
+	if ( $loc ) {
+		$lines[] = 'LOCATION:' . $esc( $loc );
 	}
 	echo implode( "\r\n", array_merge( $lines, array( 'END:VEVENT', 'END:VCALENDAR', '' ) ) ); // phpcs:ignore
 	exit;

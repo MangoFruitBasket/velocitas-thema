@@ -19,13 +19,30 @@ $many = count( $slides ) > 1;
 			?>
 			<div class="wrap slide-in">
 			<?php if ( $m ) : ?>
-				<p class="lead"><?php echo esc_html( $s['title'] ); ?></p>
-				<h2 class="teams"><span><?php echo esc_html( $m['home'] ); ?></span><small>tegen</small><span><?php echo esc_html( $m['away'] ); ?></span></h2>
+				<?php
+				$hal  = velo_match_venue( $m ) ?: ( $m['location'] ? array( 'name' => $m['location'], 'route' => '' ) : null );
+				$logo = velo_club_logo( $m['at_home'] ? $m['away'] : $m['home'] );
+				$own  = $m['at_home'] ? 'home' : 'away';
+				$wide = 0;
+				foreach ( array( 'home', 'away' ) as $side ) {
+					$wide = max( $wide, mb_strlen( $m[ $side ] ) * .54 + ( $logo && $side !== $own ? 1.6 : 0 ) );
+				}
+				?>
+				<p class="lead"><?php echo esc_html( $s['title'] ); ?> <b class="count" data-day="<?php echo esc_attr( wp_date( 'Y-m-d', $m['start'] ) ); ?>"><?php echo esc_html( velo_days_until( $m['start'] ) ); ?></b></p>
+				<h2 class="teams" style="--w:<?php echo esc_attr( number_format( $wide, 2, '.', '' ) ); ?>">
+				<?php foreach ( array( 'home', 'away' ) as $side ) : ?>
+					<span class="side"><?php echo esc_html( $m[ $side ] ); ?><?php if ( $logo && $side !== $own ) : ?><i class="crest<?php echo $logo['plain'] ? ' plain' : ''; ?>"><?php echo wp_get_attachment_image( $logo['image'], 'medium', false, array( 'alt' => '', 'loading' => 'eager', 'sizes' => '180px' ) ); ?></i><?php endif; ?></span>
+					<?php if ( 'home' === $side ) : ?><small>tegen</small><?php endif; ?>
+				<?php endforeach; ?>
+				</h2>
 				<dl class="facts">
 					<div><dt>Datum</dt><dd><time datetime="<?php echo esc_attr( wp_date( 'c', $m['start'] ) ); ?>"><?php echo esc_html( velo_date( $m['start'], true ) ); ?></time></dd></div>
 					<?php if ( ! $m['allday'] ) : ?><div><dt>Aanvang</dt><dd><?php echo esc_html( wp_date( 'H:i', $m['start'] ) ); ?> uur</dd></div><?php endif; ?>
-					<div><dt><?php echo $m['at_home'] ? 'Thuiswedstrijd' : 'Uitwedstrijd'; ?></dt><dd class="count" data-day="<?php echo esc_attr( wp_date( 'Y-m-d', $m['start'] ) ); ?>"><?php echo esc_html( velo_days_until( $m['start'] ) ); ?></dd></div>
-					<?php if ( $m['location'] ) : ?><div><dt>Locatie</dt><dd><?php echo esc_html( $m['location'] ); ?></dd></div><?php endif; ?>
+					<?php if ( $hal ) : ?>
+					<div><dt><?php echo $m['at_home'] ? 'Thuiswedstrijd' : 'Uitwedstrijd'; ?></dt><dd><?php if ( $hal['route'] ) : ?><a href="<?php echo esc_url( $hal['route'] ); ?>" target="_blank" rel="noopener" title="Route naar <?php echo esc_attr( $hal['name'] ); ?>"><?php echo esc_html( $hal['name'] ); ?></a><?php else : echo esc_html( $hal['name'] ); endif; ?></dd></div>
+					<?php else : ?>
+					<div><dt>Waar</dt><dd><?php echo $m['at_home'] ? 'Thuis' : 'Uit'; ?></dd></div>
+					<?php endif; ?>
 				</dl>
 			<?php else : ?>
 				<h2><?php echo esc_html( $s['title'] ); ?></h2>
