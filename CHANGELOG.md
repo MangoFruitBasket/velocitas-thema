@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1
+
+- De korf in de tekeningen lijkt nu op een echte korf: een geribbelde gele ring met de paal ernaast.
+
 ## 1.2.0
 
 - Nieuwsoverzicht op /nieuwsberichten/: het nieuwste bericht groot, daaronder alle berichten, met zoeken en bladeren.

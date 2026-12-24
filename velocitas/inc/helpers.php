@@ -35,7 +35,7 @@ function velo_url( $url ) {
 
 function velo_scene( $name ) {
 	$ok = array( 'worp', 'veld', 'korf', 'avond' );
-	return get_template_directory_uri() . '/assets/scenes/' . ( in_array( $name, $ok, true ) ? $name : 'worp' ) . '.svg';
+	return get_template_directory_uri() . '/assets/scenes/' . ( in_array( $name, $ok, true ) ? $name : 'worp' ) . '.svg?ver=' . VELO_VERSION;
 }
 
 /** Uitgelichte afbeelding, of een tekening uit het thema als er geen foto is. */
